@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Valentine 💖</title>
+
+<style>
+body{
+  margin:0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg,#ff9a9e,#fad0c4);
+  color:white;
+  text-align:center;
+}
+
+.page{
+  min-height:100vh;
+  display:none;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  padding:20px;
+}
+
+.page.active{ display:flex; }
+
+h1{ font-size:2.3rem; margin-bottom:20px; }
+
+button{
+  padding:14px 32px;
+  font-size:1.1rem;
+  border:none;
+  border-radius:30px;
+  cursor:pointer;
+  margin:10px;
+}
+
+.yes{ background:#ff4d6d; color:white; }
+.no{
+  background:#444;
+  color:white;
+  position:absolute;
+}
+
+.box{
+  background:rgba(255,255,255,0.15);
+  padding:25px;
+  border-radius:20px;
+  max-width:520px;
+  line-height:1.7;
+  font-size:1.05rem;
+}
+
+.teddy{
+  font-size:5rem;
+  margin-bottom:15px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div class="page active" id="p1">
+  <h1>💘 Will you be my Valentine?</h1>
+  <div>
+    <button class="yes" onclick="go(2)">YES 💖</button>
+    <button class="no" id="noBtn" onmouseover="moveNo()">NO 😤</button>
+  </div>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="p2">
+  <h1>🎉 Yeyyy!!</h1>
+  <div class="box">
+    <p>I knew it… I just knew you’d say YES 💖</p>
+    <p>You have no idea how happy this makes me.</p>
+    <p>My heart feels lighter just thinking about you.</p>
+  </div>
+  <button class="yes" onclick="go(3)">Next 💌</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="p3">
+  <div class="teddy">ʕ•ᴥ•ʔ</div>
+  <div class="box">
+    <p>You are the cutest part of my days,</p>
+    <p>the calm in my chaos,</p>
+    <p>and the smile I don’t even realize I have.</p>
+
+    <p>Talking to you feels easy, natural… special.</p>
+    <p>You make ordinary moments feel beautiful.</p>
+  </div>
+  <button class="yes" onclick="go(4)">Next 💗</button>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page" id="p4">
+  <div class="box">
+    <p>I honestly don’t know how I would live without you.</p>
+
+    <p>You are not just someone I love,</p>
+    <p><b>you are my everything.</b></p>
+
+    <p>I need you, I choose you,</p>
+    <p>and I want you — today and always.</p>
+
+    <p><b>You are my life.</b> 💞</p>
+    <p>Happy Valentine’s Day ❤️</p>
+  </div>
+</div>
+
+<script>
+function go(n){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('p'+n).classList.add('active');
+}
+
+function moveNo(){
+  const b=document.getElementById('noBtn');
+  b.style.left=Math.random()*80+"vw";
+  b.style.top=Math.random()*80+"vh";
+}
+</script>
+
+</body>
+</html>
